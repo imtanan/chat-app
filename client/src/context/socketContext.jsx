@@ -2,7 +2,6 @@ import  {useState,useEffect,createContext} from 'react'
 import {io} from "socket.io-client";
 
 const SocketContext = createContext(null);
- 
 
 
 
@@ -16,7 +15,7 @@ const SocketProvider = ({children,user})=> {
   const newSocket= io(import.meta.env.VITE_SOCKET_URL, {
     withCredentials: true,
   })
-    newSocket.onAny((event, ...args) => console.log('SOCKET EVENT:', event, args))   // add this line
+    newSocket.onAny((event, ...args) => console.log('SOCKET EVENT:', event, args))   
 
 
 setSocket(newSocket)

@@ -19,7 +19,7 @@ function App() {
   },[])
   if(loading) return null
   
-  return (
+  return ( 
   <SocketProvider user={user}>
      <Routes>
       <Route path="/reset-password/:token" element={<ResetPassword />} />
