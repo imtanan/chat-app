@@ -16,7 +16,7 @@ const isProd = process.env.NODE_ENV === 'production'
 const options = {
   httpOnly: true,
   secure: isProd,
-  sameSite: isProd ? 'none' : 'lax',
+  sameSite: 'lax',
 }
 
 const generateAccessAndRefreshTokens=async(userId)=>{
@@ -119,7 +119,7 @@ const loginUser = asyncHandler(async(req,res)=>{
     const options={
       httpOnly: true,
       secure: isProd,                  
-      sameSite: isProd ? 'none' : 'lax', 
+      sameSite:'lax', 
     }
     res
     .status(200)
@@ -151,7 +151,7 @@ const logoutUser = asyncHandler(async(req,res)=>{
    const options={
       httpOnly:true,
       secure:isProd,                     // required for sameSite 'none'
-  sameSite: isProd ? 'none' : 'lax', 
+  sameSite: 'lax', 
    };
    res
    .status(200)
@@ -180,7 +180,7 @@ const {accessToken, refreshToken} = await generateAccessAndRefreshTokens(user?._
 const options = {
    httpOnly: true,
    secure: isProd,                  
-  sameSite: isProd ? 'none' : 'lax', 
+  sameSite:'lax', 
 }
 return res
 .status(200)
