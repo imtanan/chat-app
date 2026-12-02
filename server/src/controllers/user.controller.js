@@ -274,7 +274,7 @@ const getSocketToken = asyncHandler(async (req, res) => {
   
    const socketToken = jwt.sign(
       { _id: userId, },
-      Process.env.SOCKET_TOKEN_SECRET,
+      process.env.SOCKET_TOKEN_SECRET,
       {expiresIn: '1m'},
    )
    return res
