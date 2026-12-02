@@ -269,6 +269,18 @@ recipients.forEach((id) => {
    throw new ApiError(500, error?.message || "Something went wrong while updating the account details")
 }
 }))
+const getSocketToken = asyncHandler(async (req, res) => {
+   const userId = req.user?._id
+  
+   const socketToken = jwt.sign(
+      { _id: userId, },
+      Process.env.SOCKET_TOKEN_SECRET,
+      {expiresIn: '1m'},
+   )
+   return res
+   .status(200)
+   .json(new ApiResponse(200, { socketToken }, "Socket token generated successfully"))
+})
 
 const updateUserAvatar = (asyncHandler(async(req,res)=>{
    const getAvatarPublicId = req.user?.avatarPublicId
@@ -470,6 +482,7 @@ export {
       registerUser,
       loginUser,
       logoutUser,
+      getSocketToken,
       generateAccessAndRefreshTokens,
       refreshAccessToken,
       changeCurrentPassword,

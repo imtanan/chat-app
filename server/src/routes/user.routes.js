@@ -3,6 +3,7 @@ import{
     loginUser,
     logoutUser,
     registerUser,
+    getSocketToken,
     refreshAccessToken,
     changeCurrentPassword,
     updateAccountDetails,
@@ -27,6 +28,7 @@ registerUser
 )
 router.route('/login').post(loginValidator,validate,loginUser)
 router.route('/logout').post(verifyJWT,logoutUser)
+router.route("/socket-token").get(verifyJWT, getSocketToken)
 router.route('/refresh-token').post(refreshAccessToken)
 router.route('/change-password').post(verifyJWT,changePasswordValidator,validate,changeCurrentPassword)
 router.route('/current-user').get(verifyJWT,getCurrentUser)
