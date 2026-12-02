@@ -24,7 +24,7 @@ app.set('io',io)
 io.use(async(socket,next)=>{
     try{
           
-        const cookieHeader = socket.handshake.headers.cookie || "";
+        const cookieHeader = socket.handshake.auth?.token || "";
 
 const token = cookieHeader
     .split("; ")
@@ -36,7 +36,7 @@ const token = cookieHeader
          
         return next(new Error('Authentication Error'))
     }
-    const decoded = jwt.verify(token,process.env.ACCESS_TOKEN_SECRET);
+    const decoded = jwt.verify(token,process.env.SOCKET_TOKEN_SECRET);
     
     const user = await User.findById(decoded._id).select("-password -refreshToken");
       

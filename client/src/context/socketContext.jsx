@@ -1,5 +1,6 @@
 import  {useState,useEffect,createContext} from 'react'
 import {io} from "socket.io-client";
+import api from ''
 
 const SocketContext = createContext(null);
 
@@ -13,9 +14,14 @@ const SocketProvider = ({children,user})=> {
      if (!user) return;
 
   const newSocket= io(import.meta.env.VITE_SOCKET_URL, {
-    withCredentials: true,
+    auth:(cb)=> api.get("/users/secret-token").then((res)=>{cb({token:res.data.data.socketToken})})
   })
+
+newSocket.on("connect_error", (err) => console.log("socket error:", err.message))
+  if(import.meta.env.DEV){
+
     newSocket.onAny((event, ...args) => console.log('SOCKET EVENT:', event, args))   
+  }
 
 
 setSocket(newSocket)
