@@ -23,13 +23,8 @@ app.set('io',io)
 
 io.use(async(socket,next)=>{
     try{
-            
-        const cookieHeader = socket.handshake.auth?.token || "";
 
-const token = cookieHeader
-    .split("; ")
-    .find(row => row.startsWith("accessToken="))
-    ?.split("=")[1];
+        const token = socket.handshake.auth?.token
 
     
     if(!token){
