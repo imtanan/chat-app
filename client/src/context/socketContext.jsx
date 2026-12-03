@@ -14,7 +14,10 @@ const SocketProvider = ({children,user})=> {
      if (!user) return;
 
   const newSocket= io(import.meta.env.VITE_SOCKET_URL, {
-    auth:(cb)=> api.get("/users/secret-token").then((res)=>{cb({token:res.data.data.socketToken})})
+    auth:(cb)=>
+       api.get("/users/socket-token").then((res)=>{
+        cb({token:res.data.data.socketToken})
+      })
   })
 
 newSocket.on("connect_error", (err) => console.log("socket error:", err.message))
