@@ -1,6 +1,6 @@
 import  {useState,useEffect,createContext} from 'react'
 import {io} from "socket.io-client";
-import api from ''
+import api from '../api'
 
 const SocketContext = createContext(null);
 
