@@ -1,6 +1,6 @@
 import  {useState,useEffect,createContext} from 'react'
 import {io} from "socket.io-client";
-import api from '../api'
+import api from '../api/axios.js'
 
 const SocketContext = createContext(null);
 
